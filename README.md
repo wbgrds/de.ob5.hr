@@ -5,3 +5,4 @@ Inhalte nur dort pflegen. Der Workflow veröffentlicht täglich und bei jedem Pu
 Pages-Quelle: GitHub Actions (nicht Branch), Custom Domain in den Settings.
 Sofort neu ausrollen: Actions → „Spiegel hr.webguards.de -> hr.ob5.de“ → Run workflow.
 Bei CSS-Änderungen in de.webguards.hr den Parameter ?v=… an styles.css und design-cal.css erhöhen (Browser-Cache).
+Chat/Anruf: chat.ob5.dev Kanal hans-rosenthal (erlaubte Seiten: hr.webguards.de, hr.ob5.de).
