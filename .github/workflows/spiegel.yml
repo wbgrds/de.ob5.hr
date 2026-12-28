@@ -32,6 +32,11 @@ jobs:
           path: site
       - name: Aufräumen
         run: rm -rf site/.git site/.github site/CNAME
+      - name: Anpassungen für hr.ob5.de
+        # E-Mail-Adresse der Domain: hr@ob5.de statt hr@webguards.de
+        run: |
+          grep -rlZ 'hr@webguards\.de' site --include='*.html' | xargs -0 -r sed -i 's/hr@webguards\.de/hr@ob5.de/g'
+          ! grep -rq 'hr@webguards\.de' site --include='*.html'
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
