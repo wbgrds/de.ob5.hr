@@ -1,0 +1,4 @@
+# hr.ob5.de
+
+Spiegel von [wbgrds/de.webguards.hr](https://github.com/wbgrds/de.webguards.hr) (hr.webguards.de).
+Inhalte nur dort pflegen. Der Workflow veröffentlicht täglich und bei jedem Push hier den aktuellen Stand.
