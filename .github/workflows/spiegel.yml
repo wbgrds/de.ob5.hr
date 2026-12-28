@@ -1,0 +1,43 @@
+# hr.ob5.de: veröffentlicht den aktuellen Stand von wbgrds/de.webguards.hr.
+# Inhalte werden nur in de.webguards.hr gepflegt, hier liegt nur dieser Workflow.
+name: Spiegel hr.webguards.de -> hr.ob5.de
+
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Quelle holen
+        uses: actions/checkout@v4
+        with:
+          repository: wbgrds/de.webguards.hr
+          path: site
+      - name: Aufräumen
+        run: rm -rf site/.git site/.github site/CNAME
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
